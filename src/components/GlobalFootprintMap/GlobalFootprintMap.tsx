@@ -37,6 +37,7 @@ const mapMarkers: { name: string; coordinates: [number, number] }[] = [
   { name: 'Egypt', coordinates: [30.0, 26.0] },
   { name: 'Japan', coordinates: [138.3, 36.5] },
   { name: 'Singapore', coordinates: [103.8, 1.4] },
+  { name: 'Lebanon', coordinates: [35.8, 33.9] },
   { name: 'Kazakhstan', coordinates: [66.0, 48.0] },
   { name: 'Peru', coordinates: [-75.0, -9.2] },
   { name: 'Slovakia', coordinates: [19.5, 48.7] },
