@@ -277,7 +277,7 @@ function HomePage() {
               <div className="trust-metric-strip">
                 <article className="trust-metric" ref={trustMetricsRef1}>
                   <div className="trust-metric-num">
-                    {/* Actual: 72 countries — displayed as 70+ for cleaner UX */}
+                    {/* Actual: 74 countries — displayed as 70+ for cleaner UX */}
                     <AnimatedNumber value={70} suffix="+" start={trustMetrics1} />
                   </div>
                   <div className="trust-metric-label">Countries</div>

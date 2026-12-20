@@ -27,17 +27,18 @@ function readBlogPosts(): BlogPostMeta[] {
       .map((f) => {
         const raw = fs.readFileSync(path.join(blogDir, f), 'utf-8');
         const { data } = matter(raw);
-        return { slug: data.slug, title: data.title, description: data.description, date: data.date, ogImage: data.ogImage ?? undefined };
+        return { slug: data.slug, title: data.title, description: data.description, date: data.date, ogImage: data.ogImage ?? undefined, draft: data.draft === true };
       })
-      .filter((p: BlogPostMeta) => p.slug && p.title)
+      .filter((p) => p.slug && p.title && !p.draft)
       .sort((a: BlogPostMeta, b: BlogPostMeta) => new Date(b.date).getTime() - new Date(a.date).getTime());
   } catch {
     return [];
   }
 }
 
-function buildBlogPageHtml(baseHtml: string, title: string, description: string, url: string, type: string, ogImage?: string): string {
-  const imageUrl = ogImage ? `https://fadseclab.com${ogImage}` : 'https://fadseclab.com/og-image.png';
+function buildBlogPageHtml(baseHtml: string, title: string, description: string, url: string, type: string, ogImage?: string, slug?: string): string {
+  const fallbackOg = ogImage || (slug ? `/og/${slug}.png` : '/og-image.png');
+  const imageUrl = `https://fadseclab.com${fallbackOg}`;
   const metaBlock = `
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
@@ -137,6 +138,7 @@ export default defineConfig({
             `https://fadseclab.com/blog/${post.slug}`,
             'article',
             post.ogImage,
+            post.slug,
           );
           const postDir = path.join(outDir, 'blog', post.slug);
           fs.mkdirSync(postDir, { recursive: true });

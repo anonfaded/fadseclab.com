@@ -71,13 +71,13 @@ function routeMeta(route) {
       for (const file of files) {
         const raw = readFileSync(resolve(blogDir, file), 'utf-8');
         const { data } = matter(raw);
-        if (data.slug === slug) {
+        if (data.slug === slug && !data.draft) {
           return buildHeadTags(
             `${data.title} — FadSec Lab Blog`,
             data.description || '',
             route,
             'article',
-            data.ogImage || undefined,
+            data.ogImage || `/og/${slug}.png`,
           );
         }
       }
@@ -110,7 +110,7 @@ if (existsSync(blogDir)) {
   for (const file of files) {
     const raw = readFileSync(resolve(blogDir, file), 'utf-8');
     const { data } = matter(raw);
-    if (data.slug) blogSlugs.push(data.slug);
+    if (data.slug && !data.draft) blogSlugs.push(data.slug);
   }
 }
 

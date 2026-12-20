@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
         <div className="page-header">
           <h1 className="page-title">Privacy Policy</h1>
-          <p className="page-subtitle">Last updated: June 23, 2026</p>
+          <p className="page-subtitle">Last updated: December 20, 2026</p>
         </div>
 
         <div className="page-body">
@@ -47,6 +47,18 @@ export default function PrivacyPage() {
             <p>
               Unless explicitly stated otherwise, FadSec Lab products do not collect personal
               information, telemetry, analytics, usage data, crash reports, or diagnostic data.
+            </p>
+          </section>
+
+          <section>
+            <h2>User Responsibility and Lawful Use</h2>
+            <p>
+              Users are solely responsible for their use of FadCam and other FadSec Lab products.
+              Users must comply with all applicable laws and regulations, respect the privacy and
+              rights of others, and obtain any legally required consent or authorization before
+              recording. FadCam and other FadSec Lab products must not be used for unlawful
+              surveillance, unauthorized recording, harassment, or other activities that violate
+              applicable laws or the rights of others.
             </p>
           </section>
 

@@ -3702,11 +3702,6 @@ main {
   color: var(--text-soft);
   font-size: 13.5px;
   line-height: 1.55;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .blog-card-footer {
@@ -3869,23 +3864,6 @@ main {
   line-height: 1.75;
 }
 
-.blog-post-ul {
-  margin: 0;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.blog-post-li {
-  color: var(--text-soft);
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.blog-post-li::marker {
-  color: var(--accent-brand);
-}
 
 .blog-post-a {
   color: var(--accent-brand);

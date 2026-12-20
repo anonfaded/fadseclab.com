@@ -45,6 +45,24 @@ export function getFeaturedPost(): BlogPost | undefined {
 }
 
 /**
+ * Get the chronologically adjacent posts for prev/next navigation.
+ * Posts are sorted newest-first in the cache.
+ * - `prev` = the *newer* post (closer to today, lower index)
+ * - `next` = the *older* post (further from today, higher index)
+ */
+export function getAdjacentPosts(slug: string): {
+  prev: BlogPost | null;
+  next: BlogPost | null;
+} {
+  const index = _postsCache.findIndex((p) => p.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? _postsCache[index - 1] : null,
+    next: index < _postsCache.length - 1 ? _postsCache[index + 1] : null,
+  };
+}
+
+/**
  * Format a date string for display.
  * e.g. "June 28, 2026"
  */

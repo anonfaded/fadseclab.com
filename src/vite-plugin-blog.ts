@@ -16,6 +16,7 @@ interface BlogPostMeta {
   date: string;
   author: string;
   featured: boolean;
+  draft: boolean;
   ogImage?: string;
   content: string;
   raw: string;
@@ -60,10 +61,13 @@ export function blogPlugin(): Plugin {
     try {
       const matter = require('gray-matter');
       const files = fs.readdirSync(blogDir).filter((f: string) => f.endsWith('.md'));
-      const posts = files.map((f: string) => {
+      const posts: BlogPostMeta[] = [];
+      for (const f of files) {
         const raw = fs.readFileSync(path.join(blogDir, f), 'utf-8');
         const { data, content } = matter(raw);
-        return {
+        // Draft posts are excluded from the site, RSS feed, and sitemap.
+        if (data.draft === true) continue;
+        posts.push({
           slug: data.slug ?? '',
           title: data.title ?? '',
           badgeTitle: data.badgeTitle ?? undefined,
@@ -71,11 +75,12 @@ export function blogPlugin(): Plugin {
           description: data.description ?? '',
           author: data.author ?? 'FadSec Lab',
           featured: data.featured ?? false,
+          draft: false,
           ogImage: data.ogImage ?? undefined,
           content,
           raw,
-        };
-      });
+        });
+      }
       // Sort newest-first
       posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
       return posts;

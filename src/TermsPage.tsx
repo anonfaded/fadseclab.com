@@ -25,7 +25,7 @@ export default function TermsPage() {
 
         <div className="page-header">
           <h1 className="page-title">Terms and Conditions</h1>
-          <p className="page-subtitle">Last updated: June 23, 2026</p>
+          <p className="page-subtitle">Last updated: December 20, 2026</p>
         </div>
 
         <div className="page-body">
@@ -73,10 +73,14 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2>4. Acceptable Use</h2>
+            <h2>4. Acceptable Use and User Responsibility</h2>
             <p>
-              You agree not to use FadSec Lab software or services for unlawful purposes or in ways
-              that infringe the rights of others.
+              Users are solely responsible for their use of FadCam and other FadSec Lab software and
+              services. You must comply with all applicable laws and regulations, respect the privacy
+              and rights of others, and obtain any legally required consent or authorization before
+              recording. FadCam and other FadSec Lab software and services must not be used for
+              unlawful surveillance, unauthorized recording, harassment, or other activities that
+              violate applicable laws or the rights of others.
             </p>
             <p>
               We may refuse or terminate service engagements if we determine, in good faith, that a
@@ -116,8 +120,12 @@ export default function TermsPage() {
           <section>
             <h2>7. Limitation of Liability</h2>
             <p>
-              FadSec Lab shall not be liable for any direct, indirect, incidental, or consequential
-              damages arising from the use of its software or services.
+              To the fullest extent permitted by applicable law, FadSec Lab and its developers shall
+              not be liable for any direct, indirect, incidental, or consequential damages arising
+              from the use of its software or services, nor for unlawful use, misuse, unauthorized
+              recordings, privacy violations, or damages arising from users&apos; actions. Users
+              assume responsibility for their use of FadSec Lab software and services. Nothing in
+              these Terms excludes liability that cannot lawfully be excluded.
             </p>
           </section>
 
