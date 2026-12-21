@@ -73,6 +73,10 @@
   display: none;
 }
 
+.hero-defense-svg--fallback .hero-threat-border {
+  display: block;
+}
+
 @media (max-width: 1120px) {
   .hero-defense {
     margin-top: 14px;

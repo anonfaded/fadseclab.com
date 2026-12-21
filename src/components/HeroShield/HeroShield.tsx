@@ -2,9 +2,9 @@
 import flagImg from '../../assets/images/fadseclab_flag.png';
 import './HeroShield.css';
 import * as THREE from 'three';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Component, useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { CSSProperties, RefObject } from 'react';
+import type { CSSProperties, ReactNode, RefObject } from 'react';
 
 // All arrows fire from the Three.js tower turret muzzle.
 const threatLabels = ['Trackers', 'Data brokers', 'Spyware', 'Ad networks', 'Malware'];
@@ -163,6 +163,40 @@ function ThreatArrow({
   );
 }
 
+function canUseWebGL() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) return false;
+    const loseContext = gl.getExtension('WEBGL_lose_context');
+    loseContext?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+class HeroThreeErrorBoundary extends Component<
+  { children: ReactNode; onUnavailable?: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.warn('[HeroShield] 3D scene failed; continuing with the static hero fallback.', error);
+    this.props.onUnavailable?.();
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 function disposeObject(object: THREE.Object3D) {
   object.traverse((child: any) => {
     if (child instanceof THREE.Mesh || child instanceof THREE.Line || child instanceof THREE.Points) {
@@ -184,9 +218,11 @@ function disposeObject(object: THREE.Object3D) {
 function HeroAdversaryThreeScene({
   onMuzzleProject,
   manualShotPulse,
+  onUnavailable,
 }: {
   onMuzzleProject: (point: { clientX: number; clientY: number }) => void;
   manualShotPulse: number;
+  onUnavailable: () => void;
 }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const manualShotPulseRef = useRef(manualShotPulse);
@@ -198,17 +234,27 @@ function HeroAdversaryThreeScene({
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return undefined;
+    if (!canUseWebGL()) {
+      onUnavailable();
+      return undefined;
+    }
 
     const viewportWidth = window.innerWidth;
     const isMobile = viewportWidth <= 760;
     const isTablet = viewportWidth <= 1120;
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: !isMobile,
-      powerPreference: 'high-performance',
-      powerPreference: isMobile ? 'low-power' : 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: !isMobile,
+        powerPreference: isMobile ? 'low-power' : 'high-performance',
+      });
+    } catch (error) {
+      console.warn('[HeroShield] WebGL context creation failed; continuing with the static hero fallback.', error);
+      onUnavailable();
+      return undefined;
+    }
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(isMobile ? 1.2 : Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1295,7 +1341,7 @@ function HeroAdversaryThreeScene({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [onMuzzleProject]);
+  }, [onMuzzleProject, onUnavailable]);
 
   return (
     <div className="hero-adversary-three" aria-hidden="true">
@@ -1697,6 +1743,8 @@ function GuardianFace({ leftEyeRef, rightEyeRef }: { leftEyeRef: RefObject<SVGCi
 
 export default function HeroShield() {
   const svgRef = useRef<SVGSVGElement>(null);
+  const [webglAvailable, setWebglAvailable] = useState(() => canUseWebGL());
+  const handleWebGLUnavailable = useCallback(() => setWebglAvailable(false), []);
   const [projectedThreats, setProjectedThreats] = useState(baseThreats);
   const [manualThreats, setManualThreats] = useState<Threat[]>([]);
   const [manualShotPulse, setManualShotPulse] = useState(0);
@@ -2171,8 +2219,22 @@ export default function HeroShield() {
   return (
     <>
       <div className="hero-defense" aria-label="FadSec Lab blocks trackers, spyware, and data brokers before they reach users">
-      <HeroAdversaryThreeScene onMuzzleProject={handleMuzzleProject} manualShotPulse={manualShotPulse} />
-      <svg ref={svgRef} className="hero-defense-svg" viewBox="0 0 900 300" role="img" focusable="false">
+      {webglAvailable && (
+        <HeroThreeErrorBoundary onUnavailable={handleWebGLUnavailable}>
+          <HeroAdversaryThreeScene
+            onMuzzleProject={handleMuzzleProject}
+            manualShotPulse={manualShotPulse}
+            onUnavailable={handleWebGLUnavailable}
+          />
+        </HeroThreeErrorBoundary>
+      )}
+      <svg
+        ref={svgRef}
+        className={`hero-defense-svg${webglAvailable ? '' : ' hero-defense-svg--fallback'}`}
+        viewBox="0 0 900 300"
+        role="img"
+        focusable="false"
+      >
         <defs>
           <radialGradient id="hero-guardian-head" cx="34%" cy="26%" r="70%">
             <stop offset="0%" stopColor="rgba(58,64,77,1)" />
