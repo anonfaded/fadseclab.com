@@ -277,17 +277,17 @@ function HomePage() {
               <div className="trust-metric-strip">
                 <article className="trust-metric" ref={trustMetricsRef1}>
                   <div className="trust-metric-num">
-                    {/* Actual: 74 countries — displayed as 70+ for cleaner UX */}
-                    <AnimatedNumber value={70} suffix="+" start={trustMetrics1} />
+                    {/* Actual: 109 countries/regions from Android + iOS data */}
+                    <AnimatedNumber value={109} suffix="+" start={trustMetrics1} />
                   </div>
                   <div className="trust-metric-label">Countries</div>
-                  <div className="trust-metric-provenance">with active usage across FadSec Lab open-source software</div>
+                  <div className="trust-metric-provenance">with users and downloads across FadSec Lab open-source software</div>
                 </article>
                 <article className="trust-metric" ref={trustMetricsRef2}>
                   <div className="trust-metric-num">
-                    <AnimatedNumber value={150} suffix="K+" start={trustMetrics2} />
+                    <AnimatedNumber value={500} suffix="K+" start={trustMetrics2} />
                   </div>
-                  <div className="trust-metric-label">Users</div>
+                  <div className="trust-metric-label">Downloads</div>
                   <div className="trust-metric-provenance">across FadSec Lab releases and distribution channels</div>
                 </article>
                 <article className="trust-metric" ref={trustMetricsRef3}>
@@ -309,7 +309,7 @@ function HomePage() {
               </Suspense>
               <div className="world-map-foot">
                 <span className="world-map-foot-text">
-                  Each marker is a country with active users. Hover to read the country name.
+                  Each marker is a country or region with users or downloads. Hover to read the country name.
                 </span>
               </div>
             </div>
