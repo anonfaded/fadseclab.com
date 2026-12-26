@@ -94,6 +94,7 @@ const footerGroups = [
             icon: 'android' as const,
             links: [
               { label: 'FadCam', action: 'external' as const, url: fadCamUrl },
+              { label: 'FadCam Lite', action: 'external' as const, url: 'https://github.com/anonfaded/FadCam-Lite' },
               { label: 'Fadocx', action: 'external' as const, url: 'https://github.com/anonfaded/Fadocx' },
               { label: 'FadeBoard', action: 'external' as const, url: 'https://github.com/anonfaded/fadeboard' },
             ],
